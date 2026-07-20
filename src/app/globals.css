@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 244 54% 19%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 215 16% 95%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 215 16% 95%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 160 84% 39%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 20% 88%;
+    --input: 215 20% 88%;
+    --ring: 244 54% 19%;
+    --radius: 0.625rem;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  ::selection {
+    background-color: hsl(var(--primary) / 0.85);
+    color: hsl(var(--primary-foreground));
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .gradient-hero {
+    background-image: radial-gradient(
+        circle at 20% 20%,
+        rgba(99, 102, 241, 0.15) 0%,
+        transparent 40%
+      ),
+      radial-gradient(
+        circle at 80% 30%,
+        rgba(16, 185, 129, 0.12) 0%,
+        transparent 40%
+      ),
+      linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  }
+  .gradient-cta {
+    background-image: linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%);
+  }
+}
