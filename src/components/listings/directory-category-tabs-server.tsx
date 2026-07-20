@@ -14,12 +14,11 @@ export function DirectoryCategoryTabsServer({ active }: Props) {
   const pathname = usePathname();
   const params = useSearchParams();
 
-  const tabs: { slug: CategorySlug | "all"; label: string; emoji: string }[] = [
-    { slug: "all", label: "All", emoji: "✨" },
+  const tabs: { slug: CategorySlug | "all"; label: string }[] = [
+    { slug: "all", label: "All" },
     ...CATEGORIES.map((c) => ({
       slug: c.slug as CategorySlug,
       label: c.shortLabel,
-      emoji: c.emoji,
     })),
   ];
 
@@ -32,7 +31,7 @@ export function DirectoryCategoryTabsServer({ active }: Props) {
   }
 
   return (
-    <div className="flex gap-2 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0">
+    <div className="flex gap-1 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
       {tabs.map((t) => {
         const isActive = active === t.slug;
         return (
@@ -40,13 +39,12 @@ export function DirectoryCategoryTabsServer({ active }: Props) {
             key={t.slug}
             onClick={() => go(t.slug)}
             className={cn(
-              "shrink-0 inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium border transition-all",
+              "shrink-0 inline-flex items-center px-3.5 py-1.5 text-sm font-medium border-b-2 transition-colors",
               isActive
-                ? "bg-primary text-primary-foreground border-primary"
-                : "bg-card text-muted-foreground border-border hover:border-primary/40 hover:text-foreground",
+                ? "border-primary text-foreground"
+                : "border-transparent text-muted-foreground hover:text-foreground",
             )}
           >
-            <span aria-hidden>{t.emoji}</span>
             {t.label}
           </button>
         );

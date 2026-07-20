@@ -15,8 +15,8 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  Sparkles,
   Star,
+  Tag,
   Users,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -70,7 +70,7 @@ export default function ProfilePage({ params }: { params: { id: string } }) {
           <Card className="overflow-hidden border-border/60">
             <CardContent className="p-6 sm:p-8">
               <div className="flex flex-col sm:flex-row gap-6">
-                <div className="relative h-20 w-20 sm:h-24 sm:w-24 rounded-2xl overflow-hidden ring-2 ring-border shrink-0 bg-secondary">
+                <div className="relative h-20 w-20 sm:h-24 sm:w-24 rounded-lg overflow-hidden border border-border shrink-0 bg-secondary">
                   <Image
                     src={listing.avatar}
                     alt={listing.name}
@@ -92,7 +92,7 @@ export default function ProfilePage({ params }: { params: { id: string } }) {
                       </Badge>
                     )}
                   </div>
-                  <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
+                  <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
                     {listing.name}
                   </h1>
                   <p className="mt-1 text-muted-foreground">{listing.title}</p>
@@ -102,7 +102,7 @@ export default function ProfilePage({ params }: { params: { id: string } }) {
                       {listing.city}, {listing.region}
                     </span>
                     <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
-                      <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                      <Star className="h-3.5 w-3.5 fill-brass text-brass" />
                       {listing.rating.toFixed(1)}
                       <span className="text-muted-foreground font-normal">
                         ({listing.reviewCount} reviews)
@@ -151,8 +151,8 @@ export default function ProfilePage({ params }: { params: { id: string } }) {
 
                 <Card>
                   <CardContent className="p-6">
-                    <h2 className="font-semibold text-lg mb-4 flex items-center gap-2">
-                      <Sparkles className="h-4 w-4 text-primary" />
+                    <h2 className="font-display font-semibold text-lg mb-4 flex items-center gap-2">
+                      <Tag className="h-4 w-4 text-primary" />
                       Specializations
                     </h2>
                     <div className="flex flex-wrap gap-2">
@@ -208,7 +208,7 @@ export default function ProfilePage({ params }: { params: { id: string } }) {
                           key={s}
                           className="flex items-start gap-2 text-sm"
                         >
-                          <BadgeCheck className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" />
+                          <BadgeCheck className="h-4 w-4 text-primary mt-0.5 shrink-0" />
                           <span>{s}</span>
                         </li>
                       ))}
@@ -288,7 +288,7 @@ export default function ProfilePage({ params }: { params: { id: string } }) {
                             {[1, 2, 3, 4, 5].map((i) => (
                               <Star
                                 key={i}
-                                className="h-3.5 w-3.5 fill-amber-400 text-amber-400"
+                                className="h-3.5 w-3.5 fill-brass text-brass"
                               />
                             ))}
                           </div>
@@ -345,9 +345,9 @@ export default function ProfilePage({ params }: { params: { id: string } }) {
 
       {/* Related */}
       {related.length > 0 && (
-        <section className="py-16 bg-slate-50/50 border-t border-border">
+        <section className="py-14 border-t border-border bg-secondary/40">
           <div className="container">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-6">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight mb-6">
               Similar {category.shortLabel}
             </h2>
             <ListingsGrid listings={related} />

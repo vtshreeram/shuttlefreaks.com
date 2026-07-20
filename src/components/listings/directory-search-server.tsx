@@ -12,18 +12,20 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { CATEGORIES, CITIES } from "@/lib/categories";
-import { ALL_FILTER } from "@/lib/filter-listings";
+import { cn } from "@/lib/utils";
 
 interface Props {
   initialQ: string;
   initialCategory: string;
   initialCity: string;
+  tone?: "light" | "dark";
 }
 
 export function DirectorySearchBarServer({
   initialQ,
   initialCategory,
   initialCity,
+  tone = "light",
 }: Props) {
   const router = useRouter();
   const pathname = usePathname();
@@ -46,7 +48,8 @@ export function DirectorySearchBarServer({
       else usp.set(k, v);
     }
     const qs = usp.toString();
-    router.push(qs ? `${pathname}?${qs}` : pathname);
+    const base = pathname === "/" ? "/directory" : pathname;
+    router.push(qs ? `${base}?${qs}` : base);
   }
 
   function onSubmit(e: React.FormEvent) {
@@ -54,22 +57,50 @@ export function DirectorySearchBarServer({
     push({ q: q.trim() || null, category, city });
   }
 
+  const isDark = tone === "dark";
+
   return (
     <form
       onSubmit={onSubmit}
-      className="flex flex-col sm:flex-row gap-2 rounded-xl border border-white/20 bg-white/10 backdrop-blur p-2 shadow-lg"
+      className={cn(
+        "flex flex-col sm:flex-row gap-2 rounded-lg border p-2 shadow-soft",
+        isDark
+          ? "border-ink-foreground/15 bg-ink-foreground/5"
+          : "border-border bg-card",
+      )}
     >
-      <div className="flex-1 flex items-center gap-2 px-3 rounded-md bg-white/5">
-        <Search className="h-4 w-4 text-indigo-100/80" />
+      <div
+        className={cn(
+          "flex-1 flex items-center gap-2 px-3 rounded-md",
+          isDark ? "bg-ink-foreground/5" : "bg-secondary/60",
+        )}
+      >
+        <Search
+          className={cn(
+            "h-4 w-4 shrink-0",
+            isDark ? "text-ink-foreground/50" : "text-muted-foreground",
+          )}
+        />
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search hotels, creators, DMCs, jobs…"
-          className="flex-1 bg-transparent py-2.5 text-sm text-white outline-none placeholder:text-indigo-200/60"
+          className={cn(
+            "flex-1 bg-transparent py-2.5 text-sm outline-none",
+            isDark
+              ? "text-ink-foreground placeholder:text-ink-foreground/40"
+              : "text-foreground placeholder:text-muted-foreground",
+          )}
         />
       </div>
       <Select value={category} onValueChange={setCategory}>
-        <SelectTrigger className="sm:w-56 bg-white/10 border-white/20 text-white data-[placeholder]:text-indigo-100">
+        <SelectTrigger
+          className={cn(
+            "sm:w-52",
+            isDark &&
+              "bg-ink-foreground/5 border-ink-foreground/15 text-ink-foreground data-[placeholder]:text-ink-foreground/50",
+          )}
+        >
           <SelectValue placeholder="Category" />
         </SelectTrigger>
         <SelectContent>
@@ -82,7 +113,13 @@ export function DirectorySearchBarServer({
         </SelectContent>
       </Select>
       <Select value={city} onValueChange={setCity}>
-        <SelectTrigger className="sm:w-44 bg-white/10 border-white/20 text-white data-[placeholder]:text-indigo-100">
+        <SelectTrigger
+          className={cn(
+            "sm:w-40",
+            isDark &&
+              "bg-ink-foreground/5 border-ink-foreground/15 text-ink-foreground data-[placeholder]:text-ink-foreground/50",
+          )}
+        >
           <SelectValue placeholder="City" />
         </SelectTrigger>
         <SelectContent>
@@ -94,7 +131,7 @@ export function DirectorySearchBarServer({
           ))}
         </SelectContent>
       </Select>
-      <Button type="submit" variant="accent">
+      <Button type="submit" variant={isDark ? "accent" : "default"}>
         <Search className="h-4 w-4" />
         Search
       </Button>

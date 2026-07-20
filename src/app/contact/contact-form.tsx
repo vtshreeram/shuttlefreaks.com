@@ -30,8 +30,8 @@ export function ContactForm() {
   if (done) {
     return (
       <div className="text-center py-6">
-        <div className="mx-auto h-14 w-14 rounded-full bg-emerald-500/15 grid place-items-center">
-          <CheckCircle2 className="h-8 w-8 text-emerald-600" />
+        <div className="mx-auto h-14 w-14 rounded-md bg-primary/10 grid place-items-center">
+          <CheckCircle2 className="h-8 w-8 text-primary" />
         </div>
         <h3 className="mt-4 font-semibold">Message received</h3>
         <p className="mt-1 text-sm text-muted-foreground">

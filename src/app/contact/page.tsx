@@ -3,13 +3,11 @@ import { ContactForm } from "./contact-form";
 import {
   Building2,
   Mail,
-  MapPin,
   MessageCircle,
   Phone,
   Clock,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -18,26 +16,27 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <section className="py-16 sm:py-20">
+    <section className="py-12 sm:py-16">
       <div className="container">
         <div className="max-w-2xl">
-          <Badge variant="outline" className="mb-3">
-            <MessageCircle className="h-3 w-3" />
-            Contact us
-          </Badge>
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">
-            We&apos;d love to hear from you.
+          <p className="font-mono text-[11px] tracking-wide text-muted-foreground mb-3">
+            CONTACT
+          </p>
+          <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">
+            Talk to the team
           </h1>
-          <p className="mt-3 text-muted-foreground text-lg">
-            Bug reports, partnership ideas, verification questions, or just a
-            hello — pick a channel below and we&apos;ll get back fast.
+          <p className="mt-3 text-muted-foreground text-lg leading-relaxed">
+            Bug reports, partnerships, verification questions, or a hello —
+            pick a channel and we&apos;ll get back fast.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_400px]">
+        <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_360px]">
           <Card>
             <CardContent className="p-6 sm:p-8">
-              <h2 className="font-semibold text-lg">Send a message</h2>
+              <h2 className="font-display font-semibold text-lg">
+                Send a message
+              </h2>
               <p className="text-sm text-muted-foreground mt-1 mb-6">
                 We reply within one business day.
               </p>
@@ -47,7 +46,7 @@ export default function ContactPage() {
 
           <div className="space-y-4">
             <Card>
-              <CardContent className="p-6 space-y-5">
+              <CardContent className="p-6 space-y-4">
                 <ContactRow
                   icon={Mail}
                   label="Email"
@@ -78,17 +77,20 @@ export default function ContactPage() {
                 />
               </CardContent>
             </Card>
-            <Card className="bg-emerald-50 border-emerald-200">
-              <CardContent className="p-6">
-                <p className="text-xs uppercase tracking-wider font-semibold text-emerald-800">
-                  For urgent verification
+            <Card className="border-primary/20 bg-primary/5">
+              <CardContent className="p-5">
+                <p className="font-mono text-[10px] tracking-wide text-primary">
+                  URGENT VERIFICATION
                 </p>
-                <p className="mt-2 text-sm text-emerald-900">
+                <p className="mt-2 text-sm text-foreground/90 leading-relaxed">
                   Registered members can write to{" "}
-                  <a href="mailto:verify@shuttlefreaks.com" className="font-semibold underline">
+                  <a
+                    href="mailto:verify@shuttlefreaks.com"
+                    className="font-semibold underline underline-offset-2"
+                  >
                     verify@shuttlefreaks.com
                   </a>{" "}
-                  with their registration ID for fastest support.
+                  with their registration ID.
                 </p>
               </CardContent>
             </Card>
@@ -112,19 +114,20 @@ function ContactRow({
 }) {
   const Inner = (
     <div className="flex items-start gap-3">
-      <span className="grid h-9 w-9 place-items-center rounded-lg bg-secondary text-foreground shrink-0">
+      <span className="grid h-9 w-9 place-items-center rounded-md border border-border bg-secondary text-foreground shrink-0">
         <Icon className="h-4 w-4" />
       </span>
       <div className="min-w-0">
-        <p className="text-xs text-muted-foreground uppercase tracking-wider">
-          {label}
-        </p>
-        <p className="font-medium truncate">{value}</p>
+        <p className="font-mono text-[10px] text-muted-foreground">{label}</p>
+        <p className="font-medium truncate text-sm mt-0.5">{value}</p>
       </div>
     </div>
   );
   return href ? (
-    <a href={href} className="block hover:bg-secondary/40 -mx-2 px-2 py-1 rounded-md transition-colors">
+    <a
+      href={href}
+      className="block hover:bg-secondary/50 -mx-2 px-2 py-1.5 rounded-md transition-colors"
+    >
       {Inner}
     </a>
   ) : (

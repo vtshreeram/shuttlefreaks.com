@@ -14,47 +14,48 @@ interface ListingCardProps {
 
 export function ListingCard({ listing }: ListingCardProps) {
   const category = CATEGORIES.find((c) => c.slug === listing.category);
-  const isJob = listing.category === "job-seekers";
 
   return (
-    <Card className="group overflow-hidden border-border/60 hover:border-primary/30 hover:shadow-md transition-all">
-      <div className="relative h-32 w-full overflow-hidden bg-secondary">
+    <Card className="group overflow-hidden hover:border-primary/35 transition-colors">
+      <div className="relative h-28 w-full overflow-hidden bg-secondary">
         <Image
           src={listing.cover}
           alt={listing.name}
           fill
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover group-hover:scale-105 transition-transform duration-500"
+          className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-        <div className="absolute top-3 left-3">
-          <Badge variant="secondary" className="bg-white/90 text-foreground">
-            <span className="mr-1">{category?.emoji}</span>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent" />
+        <div className="absolute top-2.5 left-2.5">
+          <Badge variant="secondary" className="bg-card/95 text-foreground">
             {category?.shortLabel}
           </Badge>
         </div>
         {listing.verified && (
-          <div className="absolute top-3 right-3">
-            <Badge variant="accent" className="text-[10px]">
+          <div className="absolute top-2.5 right-2.5">
+            <Badge variant="brass" className="text-[10px] bg-card/95">
               <BadgeCheck className="h-3 w-3" />
-              Verified Freak
+              Verified
             </Badge>
           </div>
         )}
       </div>
-      <CardContent className="p-5">
+      <CardContent className="p-4">
         <div className="flex items-start gap-3">
-          <div className="relative h-12 w-12 rounded-full overflow-hidden ring-2 ring-background shadow shrink-0 -mt-9 bg-secondary">
+          <div className="relative h-11 w-11 rounded-md overflow-hidden border border-border shrink-0 -mt-8 bg-secondary shadow-soft">
             <Image
               src={listing.avatar}
               alt={listing.name}
               fill
-              sizes="48px"
+              sizes="44px"
               className="object-cover"
             />
           </div>
-          <div className="flex-1 min-w-0">
-            <h3 className="font-semibold text-base truncate" title={listing.name}>
+          <div className="flex-1 min-w-0 pt-0.5">
+            <h3
+              className="font-display font-semibold text-[15px] truncate"
+              title={listing.name}
+            >
               {listing.name}
             </h3>
             <p className="text-xs text-muted-foreground line-clamp-1">
@@ -66,12 +67,14 @@ export function ListingCard({ listing }: ListingCardProps) {
         <div className="mt-3 flex items-center justify-between text-xs">
           <div className="flex items-center gap-1 text-muted-foreground">
             <MapPin className="h-3 w-3" />
-            {listing.city}
+            <span className="font-mono text-[11px]">{listing.city}</span>
           </div>
           <div className="flex items-center gap-1 font-medium text-foreground">
-            <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-            {listing.rating.toFixed(1)}
-            <span className="text-muted-foreground font-normal">
+            <Star className="h-3 w-3 fill-brass text-brass" />
+            <span className="font-mono text-[11px]">
+              {listing.rating.toFixed(1)}
+            </span>
+            <span className="text-muted-foreground font-normal font-mono text-[11px]">
               ({listing.reviewCount})
             </span>
           </div>
@@ -87,12 +90,12 @@ export function ListingCard({ listing }: ListingCardProps) {
 
         <div className="mt-4 flex items-center gap-2">
           <Button asChild variant="outline" size="sm" className="flex-1">
-            <Link href={`/directory/${listing.id}`}>View Profile</Link>
+            <Link href={`/directory/${listing.id}`}>View profile</Link>
           </Button>
           <Button
             size="sm"
             variant="ghost"
-            className="text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50 px-2"
+            className="text-muted-foreground hover:text-foreground px-2"
             aria-label="Unlock contact"
             disabled
           >
@@ -100,8 +103,8 @@ export function ListingCard({ listing }: ListingCardProps) {
             <span className="sr-only">Locked</span>
           </Button>
         </div>
-        <p className="mt-2 text-center text-[10px] text-muted-foreground">
-          Unlock WhatsApp & Phone for{" "}
+        <p className="mt-2 text-center font-mono text-[10px] text-muted-foreground">
+          Unlock WhatsApp ·{" "}
           <span className={cn("font-semibold text-foreground")}>₹99</span>
         </p>
       </CardContent>
@@ -118,7 +121,7 @@ export function ListingsGrid({
 }) {
   if (listings.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-border bg-secondary/30 py-20 text-center">
+      <div className="rounded-lg border border-dashed border-border bg-secondary/40 py-16 text-center">
         <p className="text-muted-foreground">{emptyMessage}</p>
         <p className="text-xs text-muted-foreground mt-1">
           Try clearing filters or browse all categories.
@@ -127,11 +130,10 @@ export function ListingsGrid({
     );
   }
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {listings.map((l) => (
         <ListingCard key={l.id} listing={l} />
       ))}
     </div>
   );
 }
-

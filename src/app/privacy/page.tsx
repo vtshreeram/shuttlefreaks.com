@@ -8,10 +8,10 @@ export default function PrivacyPage() {
   return (
     <section className="py-16 sm:py-20">
       <div className="container max-w-3xl prose prose-slate prose-headings:font-semibold prose-headings:tracking-tight prose-h1:text-3xl prose-h2:text-xl prose-h2:mt-10">
-        <p className="text-xs text-muted-foreground uppercase tracking-wider">
+        <p className="font-mono text-[11px] text-muted-foreground tracking-wide not-prose">
           Last updated · Jan 2026
         </p>
-        <h1>Privacy Policy</h1>
+        <h1 className="font-display">Privacy Policy</h1>
         <p>
           Shuttlefreaks (&ldquo;we&rdquo;, &ldquo;us&rdquo;) respects your privacy. This
           Privacy Policy explains what information we collect, how we use it,
@@ -67,7 +67,7 @@ export default function PrivacyPage() {
         <p>
           We retain your account data for as long as your account is active.
           You can request deletion at any time by emailing{" "}
-          <a href="mailto:privacy@shuttlefreaks.com" className="text-emerald-700 underline">
+          <a href="mailto:privacy@shuttlefreaks.com" className="text-primary underline underline-offset-2">
             privacy@shuttlefreaks.com
           </a>
           . Verification artefacts are retained for 7 years per Indian law.
@@ -96,7 +96,7 @@ export default function PrivacyPage() {
           <br />
           Shuttlefreaks Technologies Pvt. Ltd., Indiranagar, Bengaluru 560038
           <br />
-          <a href="mailto:grievance@shuttlefreaks.com" className="text-emerald-700 underline">
+          <a href="mailto:grievance@shuttlefreaks.com" className="text-primary underline underline-offset-2">
             grievance@shuttlefreaks.com
           </a>
           <br />

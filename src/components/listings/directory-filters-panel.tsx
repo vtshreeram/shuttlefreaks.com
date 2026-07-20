@@ -122,7 +122,7 @@ export function DirectoryFiltersPanel({ filters }: Props) {
                 name="rating"
                 checked={filters.minRating === r}
                 onChange={() => setRating(r)}
-                className="accent-emerald-600"
+                className="accent-primary"
               />
               <span className="text-sm">
                 {r === 0 ? "Any rating" : `${r}+ stars`}
@@ -193,7 +193,7 @@ export function DirectoryFiltersPanel({ filters }: Props) {
             filters.verifiedOnly ||
             filters.minRating > 0 ||
             filters.city !== ALL) && (
-            <span className="ml-1 inline-flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-emerald-600 text-[10px] font-semibold text-white">
+            <span className="ml-1 inline-flex h-4 min-w-4 px-1 items-center justify-center rounded-md bg-primary text-[10px] font-semibold text-primary-foreground">
               {(filters.specs.length > 0 ? 1 : 0) +
                 (filters.verifiedOnly ? 1 : 0) +
                 (filters.minRating > 0 ? 1 : 0) +

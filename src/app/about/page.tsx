@@ -7,15 +7,12 @@ import {
   Compass,
   Heart,
   ShieldCheck,
-  Sparkles,
   Target,
-  Users,
   BusFront,
   Briefcase,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { CATEGORIES } from "@/lib/categories";
 
 export const metadata: Metadata = {
@@ -34,38 +31,34 @@ const ICON_MAP = {
 export default function AboutPage() {
   return (
     <>
-      <section className="bg-gradient-to-br from-indigo-950 via-indigo-900 to-indigo-800 text-white">
-        <div className="container py-16 sm:py-24">
-          <Badge variant="accent" className="mb-4">
-            <Sparkles className="h-3 w-3" />
-            Our mission
-          </Badge>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight max-w-3xl text-balance">
-            India&apos;s travel & hospitality industry is fragmented.{" "}
-            <span className="bg-gradient-to-r from-emerald-400 to-emerald-300 bg-clip-text text-transparent">
-              We&apos;re fixing that.
-            </span>
+      <section className="ink-band border-b border-ink-foreground/10">
+        <div className="container py-14 sm:py-20">
+          <p className="font-mono text-[11px] tracking-wide text-ink-foreground/50 mb-4">
+            ABOUT · MISSION
+          </p>
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight max-w-3xl text-balance">
+            India&apos;s travel trade is fragmented. We put it on one route.
           </h1>
-          <p className="mt-5 text-lg text-indigo-100/80 max-w-2xl">
-            Shuttlefreaks is a single, verified network where hotels, content
-            creators, DMCs, transport operators, and hospitality job seekers
-            find each other directly — no middlemen, no spam, no wasted hours.
+          <p className="mt-5 text-lg text-ink-foreground/70 max-w-2xl leading-relaxed">
+            Shuttlefreaks is a verified network where hotels, content creators,
+            DMCs, transport operators, and hospitality job seekers find each
+            other directly — no middlemen, no spam, no wasted hours.
           </p>
         </div>
       </section>
 
-      <section className="py-16 sm:py-20">
-        <div className="container grid gap-10 lg:grid-cols-3">
+      <section className="py-14 sm:py-16">
+        <div className="container grid gap-4 lg:grid-cols-3">
           {[
             {
               icon: Target,
               title: "Why we exist",
-              body: "Every hotel owner we spoke to had the same complaint — finding reliable local suppliers, creators and operators is a black box. Shuttlefreaks turns that black box into a searchable directory.",
+              body: "Hotel owners kept saying the same thing: finding reliable local suppliers, creators, and operators is a black box. We turn that into a searchable directory.",
             },
             {
               icon: Compass,
               title: "How we work",
-              body: "A ₹99 entry fee keeps bots and time-wasters off the network. Phone and document verification on every member. Direct contacts only after registration.",
+              body: "A ₹99 entry fee keeps bots and time-wasters off. Phone and document checks on members. Direct contacts only after registration.",
             },
             {
               icon: Heart,
@@ -75,10 +68,12 @@ export default function AboutPage() {
           ].map((b) => (
             <Card key={b.title}>
               <CardContent className="p-6">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-emerald-50 text-emerald-700">
-                  <b.icon className="h-5 w-5" />
+                <span className="grid h-9 w-9 place-items-center rounded-md border border-border bg-secondary text-primary">
+                  <b.icon className="h-4 w-4" />
                 </span>
-                <h2 className="mt-4 font-semibold text-lg">{b.title}</h2>
+                <h2 className="mt-4 font-display font-semibold text-lg">
+                  {b.title}
+                </h2>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
                   {b.body}
                 </p>
@@ -88,27 +83,26 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 bg-slate-50/50 border-y border-border">
+      <section className="py-14 sm:py-16 border-y border-border bg-secondary/40">
         <div className="container">
           <div className="max-w-2xl">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
               Built for four stakeholder groups
             </h2>
-            <p className="mt-3 text-muted-foreground">
-              Each group has its own dedicated category, filters and listing
-              format.
+            <p className="mt-2 text-muted-foreground">
+              Each group has its own category, filters, and listing format.
             </p>
           </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {CATEGORIES.map((c) => {
               const Icon = ICON_MAP[c.slug];
               return (
                 <Card key={c.slug}>
-                  <CardContent className="p-6">
-                    <span className="grid h-10 w-10 place-items-center rounded-lg bg-indigo-50 text-primary">
-                      <Icon className="h-5 w-5" />
+                  <CardContent className="p-5">
+                    <span className="grid h-9 w-9 place-items-center rounded-md bg-secondary text-foreground">
+                      <Icon className="h-4 w-4" />
                     </span>
-                    <h3 className="mt-4 font-semibold">{c.label}</h3>
+                    <h3 className="mt-3 font-display font-semibold">{c.label}</h3>
                     <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
                       {c.description}
                     </p>
@@ -120,20 +114,19 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20">
+      <section className="py-14 sm:py-16">
         <div className="container">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
             <div>
-              <Badge variant="outline" className="mb-3">
-                <ShieldCheck className="h-3 w-3 text-emerald-600" />
-                Trust & safety
-              </Badge>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+              <p className="font-mono text-[11px] tracking-wide text-muted-foreground mb-3">
+                TRUST & SAFETY
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
                 Verification, not vanity.
               </h2>
-              <p className="mt-3 text-muted-foreground text-lg">
-                Every member is phone-verified. Business profiles are
-                document-verified. We reject fake listings fast and
+              <p className="mt-3 text-muted-foreground text-lg leading-relaxed">
+                Every member is phone-verified. Business profiles can be
+                document-verified. Fake listings get rejected fast and
                 permanently.
               </p>
               <ul className="mt-6 space-y-3 text-sm">
@@ -144,13 +137,13 @@ export default function AboutPage() {
                   "Member reporting with 24-hour response SLA",
                 ].map((line) => (
                   <li key={line} className="flex items-start gap-2">
-                    <ShieldCheck className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" />
+                    <ShieldCheck className="h-4 w-4 text-primary mt-0.5 shrink-0" />
                     <span>{line}</span>
                   </li>
                 ))}
               </ul>
             </div>
-            <Card className="border-border/60">
+            <Card>
               <CardContent className="p-8">
                 <div className="grid grid-cols-2 gap-6">
                   {[
@@ -159,9 +152,11 @@ export default function AboutPage() {
                     { v: "₹99", l: "One-time fee" },
                     { v: "24h", l: "Verification SLA" },
                   ].map((s) => (
-                    <div key={s.l} className="text-center">
-                      <p className="text-2xl font-bold text-primary">{s.v}</p>
-                      <p className="text-xs text-muted-foreground mt-1 uppercase tracking-wider">
+                    <div key={s.l}>
+                      <p className="font-display text-2xl font-bold text-foreground">
+                        {s.v}
+                      </p>
+                      <p className="font-mono text-[11px] text-muted-foreground mt-1">
                         {s.l}
                       </p>
                     </div>
@@ -173,13 +168,13 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-16">
+      <section className="py-14">
         <div className="container">
-          <div className="rounded-3xl gradient-cta p-10 sm:p-14 text-primary-foreground text-center">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+          <div className="ink-band rounded-lg p-8 sm:p-12 text-center">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
               Ready to join the network?
             </h2>
-            <p className="mt-3 text-indigo-100 max-w-xl mx-auto">
+            <p className="mt-3 text-ink-foreground/65 max-w-xl mx-auto">
               ₹99 gets you verified, listed, and ready to unlock direct
               contacts.
             </p>
@@ -194,7 +189,7 @@ export default function AboutPage() {
                 asChild
                 variant="outline"
                 size="xl"
-                className="bg-white/5 border-white/20 text-white hover:bg-white/10 hover:text-white"
+                className="border-ink-foreground/20 bg-transparent text-ink-foreground hover:bg-ink-foreground/10 hover:text-ink-foreground"
               >
                 <Link href="/directory">Browse first</Link>
               </Button>

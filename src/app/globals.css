@@ -4,26 +4,31 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
+    /* Route Manifest — sun-bleached canvas, lagoon action, clay stamps */
+    --background: 40 33% 97%;
+    --foreground: 30 12% 10%;
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 30 12% 10%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 244 54% 19%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 215 16% 95%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 215 16% 95%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 160 84% 39%;
+    --popover-foreground: 30 12% 10%;
+    --primary: 174 72% 24%;
+    --primary-foreground: 40 40% 98%;
+    --secondary: 36 20% 93%;
+    --secondary-foreground: 30 10% 16%;
+    --muted: 36 16% 93%;
+    --muted-foreground: 30 6% 40%;
+    --accent: 28 78% 44%;
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 84% 60%;
+    --destructive: 0 72% 48%;
     --destructive-foreground: 0 0% 100%;
-    --border: 215 20% 88%;
-    --input: 215 20% 88%;
-    --ring: 244 54% 19%;
-    --radius: 0.625rem;
+    --border: 34 14% 86%;
+    --input: 34 14% 86%;
+    --ring: 174 72% 24%;
+    --radius: 0.5rem;
+    --ink-deep: 165 14% 11%;
+    --ink-deep-foreground: 40 30% 96%;
+    --route: 28 78% 44%;
+    --brass: 38 65% 42%;
   }
 
   * {
@@ -33,12 +38,114 @@
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
-    font-feature-settings: "rlig" 1, "calt" 1;
+    font-feature-settings: "ss01" 1, "cv11" 1;
   }
 
   ::selection {
-    background-color: hsl(var(--primary) / 0.85);
-    color: hsl(var(--primary-foreground));
+    background-color: hsl(var(--primary) / 0.18);
+    color: hsl(var(--foreground));
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .route-line {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  .route-line::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      hsl(var(--border)) 0%,
+      hsl(var(--primary) / 0.55) 50%,
+      hsl(var(--border)) 100%
+    );
+    transform: translateY(-50%);
+    z-index: 0;
+  }
+
+  .route-stop {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 9999px;
+    background: hsl(var(--background));
+    border: 2px solid hsl(var(--primary));
+    box-shadow: 0 0 0 3px hsl(var(--background));
+  }
+
+  .route-stop[data-active="true"] {
+    background: hsl(var(--primary));
+    border-color: hsl(var(--primary));
+  }
+
+  .waybill {
+    position: relative;
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .waybill::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: repeating-linear-gradient(
+      180deg,
+      hsl(var(--primary)) 0 10px,
+      hsl(var(--accent)) 10px 14px,
+      transparent 14px 20px
+    );
+  }
+
+  .ticket-edge {
+    background-image: radial-gradient(
+      circle at 0 50%,
+      transparent 6px,
+      hsl(var(--border)) 6.5px,
+      hsl(var(--border)) 7px,
+      hsl(var(--card)) 7.5px
+    );
+    background-size: 12px 24px;
+    background-repeat: repeat-y;
+    background-position: left center;
+  }
+
+  .ink-band {
+    background-color: hsl(var(--ink-deep));
+    color: hsl(var(--ink-deep-foreground));
+  }
+
+  .canvas-grid {
+    background-color: hsl(var(--background));
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.55) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.55) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: -1px -1px;
   }
 }
 
@@ -46,20 +153,12 @@
   .text-balance {
     text-wrap: balance;
   }
-  .gradient-hero {
-    background-image: radial-gradient(
-        circle at 20% 20%,
-        rgba(99, 102, 241, 0.15) 0%,
-        transparent 40%
-      ),
-      radial-gradient(
-        circle at 80% 30%,
-        rgba(16, 185, 129, 0.12) 0%,
-        transparent 40%
-      ),
-      linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+
+  .font-display {
+    font-family: var(--font-display), system-ui, sans-serif;
   }
-  .gradient-cta {
-    background-image: linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%);
+
+  .font-mono-data {
+    font-family: var(--font-mono), ui-monospace, monospace;
   }
 }

@@ -1,20 +1,27 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Figtree, IBM_Plex_Mono, Syne } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { RegistrationProvider } from "@/components/providers/registration-provider";
 
-const inter = Inter({
+const body = Figtree({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-body",
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const display = Syne({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-display",
+  display: "swap",
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -33,7 +40,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
+    <html
+      lang="en"
+      className={`${body.variable} ${display.variable} ${mono.variable}`}
+    >
       <head>
         {process.env.NODE_ENV === "development" && (
           <Script
@@ -43,7 +53,7 @@ export default function RootLayout({
           />
         )}
       </head>
-      <body className="min-h-screen bg-background font-sans antialiased">
+      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <RegistrationProvider>
           <div className="relative flex min-h-screen flex-col">
             <SiteHeader />

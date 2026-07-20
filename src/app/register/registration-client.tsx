@@ -6,18 +6,16 @@ import {
   ArrowLeft,
   BadgeCheck,
   Building2,
-  Camera,
   CheckCircle2,
   CreditCard,
   Loader2,
   Lock,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   Wallet,
-  Briefcase,
   Building,
   CalendarCheck,
+  MessageCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -31,7 +29,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { CATEGORIES } from "@/lib/categories";
 
 type Stage = "form" | "payment" | "success";
@@ -71,13 +68,13 @@ export function RegistrationPageClient() {
   }
 
   return (
-    <section className="min-h-[calc(100vh-4rem)] bg-gradient-to-br from-indigo-950 via-indigo-900 to-indigo-800 text-white">
-      <div className="container py-10 sm:py-16">
+    <section className="min-h-[calc(100vh-3.5rem)] canvas-grid">
+      <div className="container py-10 sm:py-14">
         <Button
           asChild
           variant="ghost"
           size="sm"
-          className="text-indigo-100 hover:text-white hover:bg-white/10 mb-6"
+          className="text-muted-foreground hover:text-foreground mb-6"
         >
           <Link href="/">
             <ArrowLeft className="h-4 w-4" />
@@ -86,23 +83,17 @@ export function RegistrationPageClient() {
         </Button>
 
         <div className="grid gap-10 lg:grid-cols-[1fr_440px] lg:gap-14 items-start">
-          {/* Left: pitch */}
-          <div className="lg:py-6">
-            <Badge variant="accent" className="mb-4">
-              <Sparkles className="h-3 w-3" />
-              Join in 90 seconds
-            </Badge>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-balance">
-              One fee.{" "}
-              <span className="bg-gradient-to-r from-emerald-400 to-emerald-300 bg-clip-text text-transparent">
-                Every contact
-              </span>{" "}
-              on the directory.
+          <div className="lg:py-4">
+            <p className="font-mono text-[11px] tracking-wide text-muted-foreground mb-4">
+              REGISTER · SF-99 · ~90 SEC
+            </p>
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-balance">
+              One fee. Every contact on the directory.
             </h1>
-            <p className="mt-4 text-indigo-100/80 text-lg max-w-xl">
+            <p className="mt-4 text-muted-foreground text-lg max-w-xl leading-relaxed">
               ₹99 is a one-time registration fee. No subscription. No hidden
-              charges. Pay once, unlock direct WhatsApp, phone and email on
-              every profile — forever.
+              charges. Pay once, unlock WhatsApp, phone and email on every
+              profile.
             </p>
 
             <ul className="mt-8 space-y-4 max-w-md">
@@ -110,26 +101,26 @@ export function RegistrationPageClient() {
                 {
                   icon: BadgeCheck,
                   title: "Verified badge from day one",
-                  body: "Phone & document verification done within 24 hours.",
+                  body: "Phone & document checks done within 24 hours.",
                 },
                 {
                   icon: Building2,
-                  title: "Searchable by hotels, creators, DMCs, job seekers",
-                  body: "Your profile shows up in front of the people who need you.",
+                  title: "Searchable across all four lanes",
+                  body: "Hotels, creators, DMCs, and job seekers see your profile.",
                 },
                 {
                   icon: Lock,
-                  title: "Your contact stays private until you unlock",
+                  title: "Contacts stay private until unlock",
                   body: "Inbound enquiries only — no spam, no scraping.",
                 },
               ].map((f) => (
                 <li key={f.title} className="flex gap-3">
-                  <span className="grid h-9 w-9 place-items-center rounded-lg bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/30 shrink-0">
+                  <span className="grid h-9 w-9 place-items-center rounded-md border border-border bg-card text-primary shrink-0">
                     <f.icon className="h-4 w-4" />
                   </span>
                   <div>
-                    <p className="font-medium">{f.title}</p>
-                    <p className="text-sm text-indigo-100/70">{f.body}</p>
+                    <p className="font-medium text-[15px]">{f.title}</p>
+                    <p className="text-sm text-muted-foreground">{f.body}</p>
                   </div>
                 </li>
               ))}
@@ -143,10 +134,10 @@ export function RegistrationPageClient() {
               ].map((s) => (
                 <div
                   key={s.l}
-                  className="rounded-xl border border-white/10 bg-white/5 p-4 text-center"
+                  className="rounded-md border border-border bg-card p-4 text-center shadow-card"
                 >
-                  <p className="text-xl font-bold">{s.v}</p>
-                  <p className="text-[10px] uppercase tracking-wider opacity-70 mt-1">
+                  <p className="font-display text-xl font-bold">{s.v}</p>
+                  <p className="font-mono text-[10px] text-muted-foreground mt-1">
                     {s.l}
                   </p>
                 </div>
@@ -154,19 +145,20 @@ export function RegistrationPageClient() {
             </div>
           </div>
 
-          {/* Right: form card */}
-          <Card className="bg-card text-foreground border-0 shadow-2xl shadow-black/40">
+          <Card className="shadow-soft">
             <CardContent className="p-6 sm:p-8">
               {stage === "form" && (
                 <>
                   <div className="flex items-center gap-3 mb-5">
-                    <span className="grid h-10 w-10 place-items-center rounded-lg bg-emerald-600/15 text-emerald-700">
+                    <span className="grid h-10 w-10 place-items-center rounded-md bg-primary/10 text-primary">
                       <ShieldCheck className="h-5 w-5" />
                     </span>
                     <div>
-                      <h2 className="font-semibold">Create your account</h2>
-                      <p className="text-xs text-muted-foreground">
-                        Step 1 of 2 · Your details
+                      <h2 className="font-display font-semibold">
+                        Create your account
+                      </h2>
+                      <p className="font-mono text-[11px] text-muted-foreground">
+                        Step 1 of 2 · Details
                       </p>
                     </div>
                   </div>
@@ -221,7 +213,10 @@ export function RegistrationPageClient() {
                       </div>
                     </div>
                     <div className="space-y-1.5">
-                      <Label htmlFor="r-referral" className="text-muted-foreground">
+                      <Label
+                        htmlFor="r-referral"
+                        className="text-muted-foreground"
+                      >
                         Referral code (optional)
                       </Label>
                       <Input
@@ -232,15 +227,14 @@ export function RegistrationPageClient() {
                       />
                     </div>
 
-                    <div className="rounded-lg bg-secondary/60 p-3 text-xs text-muted-foreground flex items-start gap-2">
+                    <div className="rounded-md bg-secondary/70 p-3 text-xs text-muted-foreground flex items-start gap-2">
                       <Lock className="h-3.5 w-3.5 mt-0.5 shrink-0" />
-                      Your details stay private. We&apos;ll never share your
-                      WhatsApp with non-registered users.
+                      Your details stay private. We never share WhatsApp with
+                      non-registered users.
                     </div>
 
                     <Button
                       type="submit"
-                      variant="accent"
                       size="lg"
                       className="w-full"
                       disabled={!valid || submitting}
@@ -252,7 +246,7 @@ export function RegistrationPageClient() {
                         </>
                       ) : (
                         <>
-                          Continue to Payment · ₹99
+                          Continue to payment · ₹99
                           <Wallet className="h-4 w-4" />
                         </>
                       )}
@@ -265,17 +259,17 @@ export function RegistrationPageClient() {
                 <>
                   <div className="flex items-center justify-between mb-5">
                     <div className="flex items-center gap-3">
-                      <span className="grid h-10 w-10 place-items-center rounded-lg bg-primary/10 text-primary">
+                      <span className="grid h-10 w-10 place-items-center rounded-md bg-primary/10 text-primary">
                         <Smartphone className="h-5 w-5" />
                       </span>
                       <div>
-                        <h2 className="font-semibold">Pay ₹99</h2>
-                        <p className="text-xs text-muted-foreground">
-                          Step 2 of 2 · Razorpay checkout
+                        <h2 className="font-display font-semibold">Pay ₹99</h2>
+                        <p className="font-mono text-[11px] text-muted-foreground">
+                          Step 2 of 2 · Checkout
                         </p>
                       </div>
                     </div>
-                    <div className="rounded-md bg-secondary px-3 py-1.5 text-sm font-semibold">
+                    <div className="rounded-md bg-secondary px-3 py-1.5 font-mono text-sm font-semibold">
                       ₹99.00
                     </div>
                   </div>
@@ -327,38 +321,37 @@ export function RegistrationPageClient() {
                     </TabsContent>
                   </Tabs>
 
-                  <div className="mt-5 rounded-lg border border-border bg-secondary/40 p-3 text-xs">
+                  <div className="mt-5 rounded-md border border-border bg-secondary/40 p-3 text-xs">
                     <div className="flex items-center justify-between mb-1">
                       <span className="text-muted-foreground">Subtotal</span>
-                      <span>₹99.00</span>
+                      <span className="font-mono">₹99.00</span>
                     </div>
                     <div className="flex items-center justify-between mb-1">
                       <span className="text-muted-foreground">GST</span>
-                      <span className="text-emerald-700">Included</span>
+                      <span className="text-primary">Included</span>
                     </div>
                     <div className="border-t border-border my-2" />
                     <div className="flex items-center justify-between font-semibold">
                       <span>Total payable</span>
-                      <span>₹99.00</span>
+                      <span className="font-mono">₹99.00</span>
                     </div>
                   </div>
 
                   <Button
                     onClick={handlePay}
                     disabled={paymentSubmitting}
-                    variant="accent"
                     size="lg"
                     className="w-full mt-4"
                   >
                     {paymentSubmitting ? (
                       <>
                         <Loader2 className="h-4 w-4 animate-spin" />
-                        Processing on Razorpay…
+                        Processing…
                       </>
                     ) : (
                       <>
                         <Wallet className="h-4 w-4" />
-                        Pay ₹99 Securely
+                        Pay ₹99 securely
                       </>
                     )}
                   </Button>
@@ -373,38 +366,41 @@ export function RegistrationPageClient() {
 
               {stage === "success" && (
                 <div className="text-center py-2">
-                  <div className="mx-auto h-16 w-16 rounded-full bg-emerald-500/15 grid place-items-center ring-4 ring-emerald-500/20">
-                    <CheckCircle2 className="h-9 w-9 text-emerald-600" />
+                  <div className="mx-auto h-14 w-14 rounded-md bg-primary/10 grid place-items-center">
+                    <CheckCircle2 className="h-8 w-8 text-primary" />
                   </div>
-                  <h2 className="mt-4 text-2xl font-bold tracking-tight">
-                    You&apos;re in 🎉
+                  <h2 className="mt-4 font-display text-2xl font-bold tracking-tight">
+                    You&apos;re on the board
                   </h2>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    Welcome, {name.split(" ")[0] || "friend"}. We&apos;ve sent a
-                    receipt + verification link to{" "}
-                    <span className="font-semibold text-foreground">{phone}</span>.
+                    Welcome, {name.split(" ")[0] || "friend"}. Receipt and
+                    verification link sent to{" "}
+                    <span className="font-semibold text-foreground">
+                      {phone}
+                    </span>
+                    .
                   </p>
 
                   <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left text-xs">
                     {[
                       { i: CalendarCheck, t: "Verify on WhatsApp" },
-                      { i: Building2, t: "Complete your profile (5 min)" },
-                      { i: Sparkles, t: "Unlock & contact members" },
+                      { i: Building2, t: "Complete your profile" },
+                      { i: MessageCircle, t: "Unlock & contact" },
                     ].map((s, idx) => (
                       <div
                         key={s.t}
-                        className="rounded-lg border border-border bg-secondary/50 p-3"
+                        className="rounded-md border border-border bg-secondary/50 p-3"
                       >
-                        <div className="text-[10px] uppercase tracking-wider text-emerald-700 font-semibold">
+                        <div className="font-mono text-[10px] text-primary font-medium">
                           Step {idx + 1}
                         </div>
-                        <s.i className="h-4 w-4 mt-1 text-emerald-700" />
+                        <s.i className="h-4 w-4 mt-1.5 text-primary" />
                         <div className="mt-1 font-medium">{s.t}</div>
                       </div>
                     ))}
                   </div>
 
-                  <Button asChild variant="accent" size="lg" className="mt-6 w-full">
+                  <Button asChild size="lg" className="mt-6 w-full">
                     <Link href="/directory">Start exploring</Link>
                   </Button>
                 </div>

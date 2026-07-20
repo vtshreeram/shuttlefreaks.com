@@ -8,10 +8,10 @@ export default function TermsPage() {
   return (
     <section className="py-16 sm:py-20">
       <div className="container max-w-3xl prose prose-slate prose-headings:font-semibold prose-headings:tracking-tight prose-h1:text-3xl prose-h2:text-xl prose-h2:mt-10">
-        <p className="text-xs text-muted-foreground uppercase tracking-wider">
+        <p className="font-mono text-[11px] text-muted-foreground tracking-wide not-prose">
           Last updated · Jan 2026
         </p>
-        <h1>Terms of Service</h1>
+        <h1 className="font-display">Terms of Service</h1>
         <p>
           Welcome to Shuttlefreaks.com (&ldquo;Shuttlefreaks&rdquo;, &ldquo;we&rdquo;,
           &ldquo;our&rdquo;). By accessing or using our website you agree to be
@@ -74,7 +74,7 @@ export default function TermsPage() {
         <h2>8. Contact</h2>
         <p>
           Questions about these Terms? Email{" "}
-          <a href="mailto:legal@shuttlefreaks.com" className="text-emerald-700 underline">
+          <a href="mailto:legal@shuttlefreaks.com" className="text-primary underline underline-offset-2">
             legal@shuttlefreaks.com
           </a>
           .
